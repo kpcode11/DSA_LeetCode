@@ -1,14 +1,19 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int n = nums.length;
-        Map<Integer, Integer> freq = new HashMap<>();
+       int candidate = nums[0];
+        int count = 1;
 
-        for(int i=0 ; i<n; i++){
-            freq.put(nums[i], freq.getOrDefault(nums[i], 0) + 1);
-            if(freq.get(nums[i]) > n/2){
-                return nums[i];
+        for (int i = 1; i < nums.length; i++) {
+            if (count == 0) {
+                candidate = nums[i]; // reset candidate
+                count = 1;
+            } else if (nums[i] == candidate) {
+                count++;             // reinforce candidate
+            } else {
+                count--;             // cancel out one occurrence
             }
         }
-        return -1;
+
+        return candidate;
     }
 }
